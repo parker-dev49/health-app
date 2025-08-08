@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health Entries</title>
+</head>
+<body>
+    <h1>All Health Entries</h1>
+    <ul>
+        {% for entry in entries %}
+            <li>
+                {{ entry.date }} — {{ entry.symptom }}
+                <a href="/edit_entry/{{ entry.id }}">Edit</a>
+                <a href="/delete_entry/{{ entry.id }}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <br>
+    <a href="/add_entry">Add new entry</a>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Symptom Frequency</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Symptom Frequency</h1>
+
+    {% if session.username %}
+        <p>Logged in as {{ session.username }} | <a href="/logout">Logout</a></p>
+    {% endif %}
+
+    <canvas id="symptomChart" width="600" height="400"></canvas>
+    <h2>Entries Over Time</h2>
+    <canvas id="timelineChart" width="600" height="300"></canvas>
+
+    <script>
+        const ctx = document.getElementById('symptomChart').getContext('2d');
+        const symptomChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ labels|tojson }},
+                datasets: [{
+                    label: 'Number of Entries',
+                    data: {{ values|tojson }},
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        stepSize: 1
+                    }
+                labels: {{ timeline_labels|tojson }},
+                }
+            }
+        });
+    </script>
+    <script>
+        const ctx2 = document.getElementById('timelineChart').getContext('2d');
+        const timelineChart = new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: {{ timeline_labels|tojson }},
+                datasets: [{
+                    label: 'Entries per Day',
+                    data: {{ timeline_v
+                labels: {{ timeline_labels|tojson }},alues|tojson }},
+                    fill: false,
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    tension: 0.1
+                }]
+            }, 
+                options: {
+                scales: {
+                y: {
+                    beginAtZero: true,
+                    stepSize: 1
+                }
+            }
+        }
+    });
+</script>
+
+    <br>
+    <a href="/view_entries">Back to Entries</a>
+</body>
+</html>

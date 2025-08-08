@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Health Entries</title>
+</head>
+<body>
+    <h1>All Health Entries</h1>
+
+    {% if session.username %}
+      <p>Logged in as {{ session.username }} | <a href="/logout">Logout</a></p>
+    {% endif %}
+
+    <ul>
+        {% for entry in entries %}
+            <li>
+                {{ entry.date }} — {{ entry.symptom }}
+                <a href="/edit_entry/{{ entry.id }}">Edit</a>
+                <a href="/delete_entry/{{ entry.id }}" onclick="return confirm('Are you sure you want to delete this entry?');">Delete</a>
+            </li>
+        {% else %}
+            <li>No entries yet.</li>
+        {% endfor %}
+    </ul>
+
+    <br />
+    <a href="/add_entry">Add new entry</a> |
+    <a href="/stats">View symptom chart</a>
+</body>
+</html>

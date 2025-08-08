@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Add Entry</title>
+</head>
+<body>
+    <h1>Add Health Entry</h1>
+    
+    {% if errors %}
+    <ul style="color: red;">
+        {% for error in errors %}
+            <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    
+    <form action="/add_entry" method="POST">
+        Symptom: <input type="text" name="symptom" value="{{ symptom or '' }}" /><br/>
+        Date: <input type="date" name="date" value="{{ date or '' }}" /><br/>
+        <input type="submit" value="Add Entry" />
+    </form>
+    <br/>
+    <a href="/view_entries">View all entries</a>
+</body>
+</html>
