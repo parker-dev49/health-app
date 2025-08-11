@@ -7,7 +7,7 @@ import sqlite3
 from collections import Counter, defaultdict
 
 app = Flask(__name__)
-app.secret_key = "9f1c3dce34b48b84a2e9e14290b70a90"
+app.secret_key = ""
 
 entries = []
 next_id = 1
